@@ -1,4 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { booleanAttribute, Component, Input, numberAttribute } from '@angular/core';
+
+function transformPlanType(value: string) {
+  return value.trim().toUpperCase();
+}
 
 @Component({
   selector: 'app-card',
@@ -6,18 +10,8 @@ import { Component, Input } from '@angular/core';
   styleUrls: ['./card.component.scss'],
 })
 export class CardComponent {
-  @Input({required: true}) planPrice: number = 0;
-
-  private _planType: string = '';
-
-  get planType(): string {
-    return this._planType;
-  }
-
-  @Input()
-  set planType(value: string) {
-    this._planType = value.toUpperCase();
-  };
+  @Input({required: true, transform: numberAttribute}) planPrice: number = 0;
+  @Input({transform: (value: string) => transformPlanType(value)}) planType: string = '';
 
   buttonClicked(eventEmitted: boolean) {
     console.log(eventEmitted);
